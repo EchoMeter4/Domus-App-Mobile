@@ -12,6 +12,7 @@ import {
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import amenityPlaceholder from '../assets/amenity-placeholder.png';
 
 const AMENITY_RESERVATION_SCREEN = null;
 
@@ -61,9 +62,9 @@ export default function AmenitiesScreen() {
       </TouchableOpacity>
   );
 
-  const renderAmenity = (id, name, hours, imgUrl) => (
+  const renderAmenity = (id, name, hours) => (
       <View key={id} style={styles.amenityCard}>
-        <Image source={{uri: imgUrl}} style={styles.amenityImage}/>
+        <Image source={amenityPlaceholder} style={styles.amenityImage}/>
         <Text style={styles.amenityName}>{name}</Text>
         <Text style={styles.amenityHours}>{hours}</Text>
         <TouchableOpacity
@@ -101,42 +102,12 @@ export default function AmenitiesScreen() {
             </View>
 
             <View style={styles.grid}>
-              {renderAmenity(
-                  1,
-                  "Alberca",
-                  "6:00 AM - 10:00 PM",
-                  "https://i.imgur.com/fz7KPvC.jpeg",
-              )}
-              {renderAmenity(
-                  2,
-                  "Gimnasio",
-                  "5:00 AM - 11:00 PM",
-                  "https://i.imgur.com/te5G5G3.jpeg",
-              )}
-              {renderAmenity(
-                  3,
-                  "Salón de Eventos",
-                  "8:00 AM - 12:00 AM",
-                  "https://i.imgur.com/wbI3k0J.jpeg",
-              )}
-              {renderAmenity(
-                  4,
-                  "Área de Juegos",
-                  "6:00 AM - 8:00 PM",
-                  "https://i.imgur.com/4pYylgp.jpeg",
-              )}
-              {renderAmenity(
-                  5,
-                  "Cancha de Tenis",
-                  "6:00 AM - 10:00 PM",
-                  "https://i.imgur.com/Kk9w7dl.jpeg",
-              )}
-              {renderAmenity(
-                  6,
-                  "Área de Asadores",
-                  "8:00 AM - 10:00 PM",
-                  "https://i.imgur.com/ZmBtM3r.jpeg",
-              )}
+              {renderAmenity(1, 'Alberca', '6:00 AM - 10:00 PM')}
+              {renderAmenity(2, 'Gimnasio', '5:00 AM - 11:00 PM')}
+              {renderAmenity(3, 'Salón de Eventos', '8:00 AM - 12:00 AM')}
+              {renderAmenity(4, 'Área de Juegos', '6:00 AM - 8:00 PM')}
+              {renderAmenity(5, 'Cancha de Tenis', '6:00 AM - 10:00 PM')}
+              {renderAmenity(6, 'Área de Asadores', '8:00 AM - 10:00 PM')}
             </View>
           </ScrollView>
         </View>
@@ -148,7 +119,7 @@ const styles = StyleSheet.create({
   safeArea: {flex: 1, backgroundColor: "#f5f7fb"},
   container: {flex: 1, paddingHorizontal: 16, paddingTop: 8},
   scroll: {flex: 1},
-  scrollContent: {paddingBottom: 32},
+  scrollContent: {paddingBottom: 120},
   titleWrapper: {
     alignItems: "center",
     paddingVertical: 8,

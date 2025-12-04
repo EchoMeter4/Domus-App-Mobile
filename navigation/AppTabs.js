@@ -57,8 +57,8 @@ export default function AppTabs() {
 
   const getTabBarStyle = (route) => {
     const routeName = getFocusedRouteNameFromRoute(route) ?? '';
-    // Hide tab bar when Profile is the active screen in any stack
-    if (routeName === 'Profile') {
+    // Hide tab bar when Profile or DetalleAviso is the active screen in any stack
+    if (routeName === 'Profile' || routeName === 'DetalleAviso') {
       return { display: 'none' };
     }
     return {

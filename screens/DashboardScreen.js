@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     safeArea: {flex: 1, backgroundColor: "#f5f7fb"},
     container: {flex: 1, paddingHorizontal: 16, paddingTop: 0},
     scroll: {flex: 1, marginTop: 8},
-    scrollContent: {paddingBottom: 90},
+    scrollContent: {paddingBottom: 120},
     card: {
         backgroundColor: "#ffffff",
         borderRadius: 16,

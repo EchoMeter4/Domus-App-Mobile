@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     safeArea: {flex: 1, backgroundColor: "#f5f7fb"},
     container: {flex: 1, paddingHorizontal: 16, paddingTop: 0},
     scroll: {flex: 1},
-    scrollContent: {paddingBottom: 32},
+    scrollContent: {paddingBottom: 120},
     chipsRow: {
         flexDirection: "row",
         paddingRight: 8,
