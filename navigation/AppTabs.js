@@ -10,6 +10,7 @@ import AmenitiesScreen from '../screens/AmenitiesScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ServicesScreen from '../screens/ServiciosScreen';
 import DetalleAvisoScreen from '../screens/DetalleAvisoScreen';
+import AusenciaScreen from '../screens/AusenciaScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -19,6 +20,7 @@ function DashboardStack() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="DashboardMain" component={DashboardScreen} />
       <Stack.Screen name="Services" component={ServicesScreen} />
+      <Stack.Screen name="AbsenceReport" component={AusenciaScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
     </Stack.Navigator>
   );

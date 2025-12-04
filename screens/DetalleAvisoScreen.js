@@ -1,4 +1,5 @@
-import React from "react";
+import React, {useEffect, useState, useMemo} from "react";
+import {useRoute} from "@react-navigation/native";
 import {
     View,
     Text,
@@ -9,31 +10,100 @@ import {
 } from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import {Ionicons} from "@expo/vector-icons";
+import AvisosController from "../controllers/AvisosController";
+import AvisoFormModal from "../components/AvisoFormModal";
 
 const NOTICE_LIST_SCREEN = "Notices";
 
+const categoryIcon = categoria => {
+    switch (categoria) {
+        case "Mantenimiento":
+            return { name: "construct", bg: "#f0f9ff", color: "#0369a1" };
+        case "Eventos":
+            return { name: "balloon", bg: "#fff1f2", color: "#be123c" };
+        case "Seguridad":
+            return { name: "shield-checkmark", bg: "#ecfccb", color: "#3f6212" };
+        default:
+            return { name: "information-circle", bg: "#ede9fe", color: "#5b21b6" };
+    }
+};
+
 export default function NoticeDetailScreen() {
     const navigation = useNavigation();
+    const route = useRoute();
+    const {avisoId} = route.params || {};
+    const [aviso, setAviso] = useState(null);
+    const [formVisible, setFormVisible] = useState(false);
 
-    const navOrAlert = (screenConst, label) => {
-        if (!screenConst) {
-            Alert.alert("Navigation", `Navigate to ${label} screen`);
-            return;
-        }
-        navigation.navigate(screenConst);
+    useEffect(() => {
+        const init = async () => {
+            await AvisosController.initialize();
+            const existing = AvisosController.getById(avisoId);
+            if (existing) {
+                setAviso(existing);
+            } else {
+                const fetched = await AvisosController.fetchAvisoById(avisoId);
+                if (!fetched) {
+                    Alert.alert('Aviso', 'No se encontró el aviso.', [
+                        {text: 'Aceptar', onPress: () => navigation.goBack()},
+                    ]);
+                }
+            }
+        };
+        init();
+        const listener = () => {
+            const updated = AvisosController.getById(avisoId);
+            if (updated) setAviso({...updated});
+        };
+        AvisosController.addListener(listener);
+        return () => AvisosController.removeListener(listener);
+    }, [avisoId, navigation]);
+
+    if (!aviso) {
+        return (
+            <View style={styles.container}>
+                <View style={styles.headerRow}>
+                    <TouchableOpacity
+                        style={styles.backButton}
+                        onPress={() => navigation.goBack()}
+                    >
+                        <Ionicons
+                            name="chevron-back" size={22} color="#111827"
+                        />
+                    </TouchableOpacity>
+                    <Text style={styles.headerTitle}>Detalle de Aviso</Text>
+                </View>
+                <View style={styles.loadingState}>
+                    <Text style={styles.loadingText}>Cargando...</Text>
+                </View>
+            </View>
+        );
+    }
+
+    const handleDelete = () => {
+        Alert.alert(
+            'Eliminar aviso',
+            'Esta acción no se puede deshacer. ¿Deseas continuar?',
+            [
+                {text: 'Cancelar', style: 'cancel'},
+                {
+                    text: 'Eliminar',
+                    style: 'destructive',
+                    onPress: async () => {
+                        await AvisosController.deleteAviso(aviso.id);
+                        navigation.goBack();
+                    },
+                },
+            ],
+        );
     };
 
-    const handleShare = () => {
-        Alert.alert("Acción", "Compartir este aviso");
+    const handleEdit = async payload => {
+        await AvisosController.updateAviso(aviso.id, payload);
+        setFormVisible(false);
     };
 
-    const handleSave = () => {
-        Alert.alert("Acción", "Guardar aviso para revisar más tarde");
-    };
-
-    const handlePrint = () => {
-        Alert.alert("Acción", "Imprimir / generar versión para impresión");
-    };
+    const iconInfo = categoryIcon(aviso?.categoria);
 
     return (
         <View style={styles.container}>
@@ -52,16 +122,15 @@ export default function NoticeDetailScreen() {
                 contentContainerStyle={styles.scrollContent}
                 showsVerticalScrollIndicator={false}
             >
+                {/* meta + body cards use aviso data */}
                 <View style={styles.metaCard}>
                     <View style={styles.metaHeaderRow}>
-                        <View style={styles.metaIcon}>
-                            <Ionicons
-                                name="document-text" size={20} color="#1d4ed8"
-                            />
+                        <View style={[styles.metaIcon, { backgroundColor: iconInfo.bg }]}>
+                            <Ionicons name={iconInfo.name} size={20} color={iconInfo.color} />
                         </View>
                         <View style={styles.metaTextWrapper}>
                             <Text style={styles.metaTitle}>
-                                Actualización de Políticas de Privacidad
+                                {aviso.titulo}
                             </Text>
                             <View style={styles.metaDateRow}>
                                 <Ionicons
@@ -69,133 +138,38 @@ export default function NoticeDetailScreen() {
                                     style={styles.metaDateIcon}
                                 />
                                 <Text style={styles.metaDateText}>
-                                    15 de Marzo, 2024
+                                    {new Date(aviso.fecha).toLocaleDateString()}
                                 </Text>
                             </View>
                         </View>
                     </View>
 
                     <View style={styles.metaBottomRow}>
-                        <View style={styles.metaTimeRow}>
-                            <Ionicons
-                                name="time" size={14} color="#6b7280"
-                                style={styles.metaTimeIcon}
-                            />
-                            <Text style={styles.metaTimeText}>10:30 AM</Text>
-                        </View>
                         <View style={styles.metaBadge}>
                             <Ionicons
-                                name="alert-circle" size={14} color="#b91c1c"
+                                name="pricetag" size={14} color="#b91c1c"
                                 style={{marginRight: 6}}
                             />
-                            <Text style={styles.metaBadgeText}>Importante</Text>
+                            <Text
+                                style={styles.metaBadgeText}
+                            >{aviso.prioridad || 'Sin prioridad'}</Text>
+                        </View>
+                        <View style={styles.metaBadgeAlt}>
+                            <Ionicons
+                                name="folder" size={14} color="#1d4ed8"
+                                style={{marginRight: 6}}
+                            />
+                            <Text
+                                style={styles.metaBadgeAltText}
+                            >{aviso.categoria || 'General'}</Text>
                         </View>
                     </View>
                 </View>
-
-                <View style={styles.imagePlaceholder}/>
 
                 <View style={styles.bodyCard}>
                     <Text style={styles.bodyText}>
-                        Estimados usuarios,
+                        {aviso.descripcion || 'Sin descripción.'}
                     </Text>
-                    <Text style={styles.bodyText}>
-                        Les informamos que hemos actualizado nuestras políticas
-                        de
-                        privacidad para mejorar la transparencia y protección de
-                        sus
-                        datos personales. Estos cambios entrarán en vigencia a
-                        partir
-                        del 1 de Abril de 2024.
-                    </Text>
-
-                    <Text style={styles.bodySubtitle}>Principales
-                                                      actualizaciones:</Text>
-
-                    <View style={styles.bulletRow}>
-                        <View style={styles.bulletDot}/>
-                        <Text style={styles.bulletText}>
-                            Mayor control sobre sus datos personales y
-                            preferencias de
-                            privacidad.
-                        </Text>
-                    </View>
-
-                    <View style={styles.bulletRow}>
-                        <View style={styles.bulletDot}/>
-                        <Text style={styles.bulletText}>
-                            Nuevas opciones para gestionar el uso de cookies y
-                            seguimiento.
-                        </Text>
-                    </View>
-
-                    <View style={styles.bulletRow}>
-                        <View style={styles.bulletDot}/>
-                        <Text style={styles.bulletText}>
-                            Información detallada sobre cómo procesamos y
-                            protegemos su
-                            información.
-                        </Text>
-                    </View>
-
-                    <View style={styles.bulletRow}>
-                        <View style={styles.bulletDot}/>
-                        <Text style={styles.bulletText}>
-                            Procedimientos actualizados para solicitudes de
-                            acceso y
-                            eliminación de datos.
-                        </Text>
-                    </View>
-
-                    <Text style={styles.bodyText}>
-                        Le recomendamos revisar detenidamente las nuevas
-                        políticas para
-                        entender cómo estas actualizaciones pueden afectarle. Si
-                        tiene
-                        alguna pregunta o inquietud, nuestro equipo de soporte
-                        está
-                        disponible para ayudarle.
-                    </Text>
-
-                    <Text style={styles.bodyText}>
-                        Puede acceder al documento completo de las políticas
-                        actualizadas en la sección de configuración de su cuenta
-                        o a
-                        través del enlace proporcionado en su correo
-                        electrónico.
-                    </Text>
-
-                    <Text style={styles.bodyText}>
-                        Agradecemos su confianza y compromiso con nuestra
-                        plataforma.
-                    </Text>
-
-                    <Text style={styles.bodyText}>
-                        Atentamente, Equipo de Administración
-                    </Text>
-                </View>
-
-                <View style={styles.infoCard}>
-                    <Text style={styles.infoTitle}>Información Adicional</Text>
-
-                    <View style={styles.infoRow}>
-                        <Text style={styles.infoLabel}>Categoría</Text>
-                        <Text style={styles.infoValue}>Políticas y
-                                                       Normativas</Text>
-                    </View>
-
-                    <View style={styles.infoRow}>
-                        <Text style={styles.infoLabel}>Prioridad</Text>
-                        <View style={styles.priorityWrapper}>
-                            <View style={styles.priorityDot}/>
-                            <Text style={styles.priorityText}>Alta</Text>
-                        </View>
-                    </View>
-
-                    <View style={styles.infoRow}>
-                        <Text style={styles.infoLabel}>Publicado por</Text>
-                        <Text style={styles.infoValue}>Admin Principal</Text>
-                    </View>
                 </View>
 
                 <View style={styles.actionsCard}>
@@ -204,46 +178,37 @@ export default function NoticeDetailScreen() {
                     <View style={styles.actionsRow}>
                         <TouchableOpacity
                             style={styles.actionItem}
-                            onPress={handleShare}
+                            onPress={() => setFormVisible(true)}
                         >
                             <Ionicons
-                                name="share-social" size={18} color="#2563eb"
+                                name="create" size={18} color="#2563eb"
                                 style={styles.actionIcon}
                             />
-                            <Text style={styles.actionText}>Compartir</Text>
+                            <Text style={styles.actionText}>Editar</Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity
                             style={styles.actionItem}
-                            onPress={handleSave}
+                            onPress={handleDelete}
                         >
                             <Ionicons
-                                name="bookmark" size={18} color="#2563eb"
+                                name="trash" size={18} color="#dc2626"
                                 style={styles.actionIcon}
                             />
-                            <Text style={styles.actionText}>Guardar</Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            style={styles.actionItem}
-                            onPress={handlePrint}
-                        >
-                            <Ionicons
-                                name="print" size={18} color="#2563eb"
-                                style={styles.actionIcon}
-                            />
-                            <Text style={styles.actionText}>Imprimir</Text>
+                            <Text
+                                style={[styles.actionText, {color: '#dc2626'}]}
+                            >Eliminar</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
-
-                <TouchableOpacity
-                    style={styles.backButtonOutlined}
-                    onPress={() => navOrAlert(NOTICE_LIST_SCREEN, "Lista de avisos")}
-                >
-                    <Text style={styles.backButtonText}>Volver a Lista</Text>
-                </TouchableOpacity>
             </ScrollView>
+
+            <AvisoFormModal
+                visible={formVisible}
+                onClose={() => setFormVisible(false)}
+                onSubmit={handleEdit}
+                initialValues={aviso}
+            />
         </View>
     );
 }
@@ -297,7 +262,6 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 12,
-        backgroundColor: "#dbeafe",
         marginRight: 10,
         justifyContent: "center",
         alignItems: "center",
@@ -328,17 +292,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginTop: 10,
     },
-    metaTimeRow: {
-        flexDirection: "row",
-        alignItems: "center",
-    },
-    metaTimeIcon: {
-        marginRight: 6,
-    },
-    metaTimeText: {
-        fontSize: 12,
-        color: "#6b7280",
-    },
     metaBadge: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -351,6 +304,19 @@ const styles = StyleSheet.create({
         fontSize: 11,
         fontWeight: "600",
         color: "#b91c1c",
+    },
+    metaBadgeAlt: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+        borderRadius: 999,
+        backgroundColor: '#e0f2fe',
+    },
+    metaBadgeAltText: {
+        fontSize: 11,
+        fontWeight: "600",
+        color: "#1d4ed8",
     },
     imagePlaceholder: {
         height: 180,
@@ -471,5 +437,15 @@ const styles = StyleSheet.create({
         color: "#2563eb",
         fontSize: 15,
         fontWeight: "600",
+    },
+    loadingState: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingVertical: 20,
+    },
+    loadingText: {
+        fontSize: 16,
+        color: "#6b7280",
     },
 });
