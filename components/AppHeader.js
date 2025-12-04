@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
-// Reusable header for main app screens (except Profile)
+// Reusable header for main app screens (stays inside each stack)
 // - For Dashboard: shows greeting/subtitle
 // - For others: shows simple title
 // - Always shows a profile button on the right that pushes ProfileScreen
@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // Fixed height and generous padding for consistent look across screens
     height: 80,
     paddingHorizontal: 0,
   },

@@ -1,6 +1,8 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import DashboardScreen from '../screens/DashboardScreen';
 import PaymentsScreen from '../screens/PaymentsScreen';
 import NoticesScreen from '../screens/NoticesScreen';
@@ -8,68 +10,74 @@ import AmenitiesScreen from '../screens/AmenitiesScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+function DashboardStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="DashboardMain" component={DashboardScreen} />
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+    </Stack.Navigator>
+  );
+}
+
+function PaymentsStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="PaymentsMain" component={PaymentsScreen} />
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+    </Stack.Navigator>
+  );
+}
+
+function NoticesStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="NoticesMain" component={NoticesScreen} />
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+    </Stack.Navigator>
+  );
+}
+
+function AmenitiesStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="AmenitiesMain" component={AmenitiesScreen} />
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+    </Stack.Navigator>
+  );
+}
 
 export default function AppTabs() {
+  const getTabBarStyle = (route) => {
+    const routeName = getFocusedRouteNameFromRoute(route) ?? '';
+    // Hide tab bar when Profile is the active screen in any stack
+    if (routeName === 'Profile') {
+      return { display: 'none' };
+    }
+    return { position: 'absolute' };
+  };
+
   return (
     <Tab.Navigator
-      screenOptions={({ route, navigation }) => ({
-        headerShown: true,
-        header: ({ route: headerRoute }) => {
-          // Use a native-looking header with a back arrow for Profile
-          const isProfile = headerRoute.name === 'Profile';
-          const canGoBack = navigation.canGoBack();
-
-          return (
-            <React.Fragment>
-              {/* Simple header bar with optional back arrow and title */}
-              <div
-                style={{
-                  height: 56,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  paddingHorizontal: 16,
-                  display: 'flex',
-                  backgroundColor: '#ffffff',
-                  borderBottomWidth: 1,
-                  borderBottomColor: '#e5e7eb',
-                }}
-              >
-                {isProfile && canGoBack && (
-                  <button
-                    onClick={() => navigation.goBack()}
-                    style={{ marginRight: 12, background: 'transparent', border: 'none' }}
-                  >
-                    <Ionicons name="chevron-back" size={22} color="#111827" />
-                  </button>
-                )}
-                <span style={{ fontSize: 18, fontWeight: 600, color: '#111827' }}>
-                  {isProfile ? 'Mi Perfil' : headerRoute.name}
-                </span>
-              </div>
-            </React.Fragment>
-          );
-        },
-        tabBarStyle: {
-          position: 'absolute',
-        },
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarStyle: getTabBarStyle(route),
         tabBarIcon: ({ color, size, focused }) => {
           let iconName;
 
           switch (route.name) {
-            case 'Dashboard':
+            case 'DashboardTab':
               iconName = focused ? 'home' : 'home-outline';
               break;
-            case 'Payments':
+            case 'PaymentsTab':
               iconName = focused ? 'card' : 'card-outline';
               break;
-            case 'Notices':
+            case 'NoticesTab':
               iconName = focused ? 'megaphone' : 'megaphone-outline';
               break;
-            case 'Amenities':
+            case 'AmenitiesTab':
               iconName = focused ? 'calendar' : 'calendar-outline';
-              break;
-            case 'Profile':
-              iconName = focused ? 'person' : 'person-outline';
               break;
             default:
               iconName = 'ellipse';
@@ -82,29 +90,24 @@ export default function AppTabs() {
       })}
     >
       <Tab.Screen
-        name="Dashboard"
-        component={DashboardScreen}
-        options={{ tabBarLabel: 'Inicio', headerShown: false }}
+        name="DashboardTab"
+        component={DashboardStack}
+        options={{ tabBarLabel: 'Inicio' }}
       />
       <Tab.Screen
-        name="Payments"
-        component={PaymentsScreen}
-        options={{ tabBarLabel: 'Pagos', headerShown: false }}
+        name="PaymentsTab"
+        component={PaymentsStack}
+        options={{ tabBarLabel: 'Pagos' }}
       />
       <Tab.Screen
-        name="Notices"
-        component={NoticesScreen}
-        options={{ tabBarLabel: 'Avisos', headerShown: false }}
+        name="NoticesTab"
+        component={NoticesStack}
+        options={{ tabBarLabel: 'Avisos' }}
       />
       <Tab.Screen
-        name="Amenities"
-        component={AmenitiesScreen}
-        options={{ tabBarLabel: 'Amenidades', headerShown: false }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{ tabBarButton: () => null, tabBarStyle: { display: 'none' } }}
+        name="AmenitiesTab"
+        component={AmenitiesStack}
+        options={{ tabBarLabel: 'Amenidades' }}
       />
     </Tab.Navigator>
   );

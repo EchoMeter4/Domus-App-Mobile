@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 const EDIT_PROFILE_SCREEN = null;
 const CHANGE_PHOTO_SCREEN = null;
@@ -44,15 +45,21 @@ export default function ProfileScreen() {
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
+                <View style={styles.headerRow}>
+                    <TouchableOpacity
+                        style={styles.backButton}
+                        onPress={() => navigation.goBack()}
+                    >
+                        <Ionicons name="chevron-back" size={22} color="#111827" />
+                    </TouchableOpacity>
+                    <Text style={styles.headerTitle}>Mi Perfil</Text>
+                </View>
+
                 <ScrollView
                     style={styles.scroll}
                     contentContainerStyle={styles.scrollContent}
                     showsVerticalScrollIndicator={false}
                 >
-                    <View style={styles.titleWrapper}>
-                        <Text style={styles.screenTitle}>Mi Perfil</Text>
-                    </View>
-
                     <View style={styles.profileCard}>
                         <View style={styles.avatarWrapper}>
                             <View style={styles.avatar}/>
@@ -176,19 +183,34 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
     safeArea: {flex: 1, backgroundColor: "#f5f7fb"},
-    container: {flex: 1, paddingHorizontal: 16, paddingTop: 8},
-    scroll: {flex: 1},
-    scrollContent: {paddingBottom: 32},
-    titleWrapper: {
+    container: {flex: 1, paddingHorizontal: 0, paddingTop: 0},
+    headerRow: {
+        flexDirection: "row",
         alignItems: "center",
-        paddingVertical: 8,
-        marginBottom: 8,
+        paddingTop: 16,
+        paddingBottom: 12,
+        paddingHorizontal: 16,
+        backgroundColor: "#ffffff",
+        shadowColor: "#000",
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 2 },
+        elevation: 3,
     },
-    screenTitle: {
+    backButton: {
+        paddingRight: 8,
+        paddingVertical: 4,
+    },
+    headerTitle: {
+        flex: 1,
+        textAlign: "center",
         fontSize: 18,
         fontWeight: "600",
         color: "#111827",
+        marginRight: 32, // balance visual centering vs back button
     },
+    scroll: {flex: 1},
+    scrollContent: {paddingBottom: 32, paddingHorizontal: 16, paddingTop: 16},
     profileCard: {
         backgroundColor: "#ffffff",
         borderRadius: 16,
