@@ -16,6 +16,7 @@ const PAYMENTS_TAB = "PaymentsTab";
 const NOTICES_TAB = "NoticesTab";
 const AMENITIES_TAB = "AmenitiesTab";
 const SERVICES_SCREEN = "Services";
+const RESERVATIONS_SCREEN = null;
 
 export default function HomeScreen() {
     const navigation = useNavigation();
