@@ -12,16 +12,10 @@ import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
 import { Ionicons } from "@expo/vector-icons";
 
-
-const PAYMENTS_SCREEN = "Payments";
-const RESERVATIONS_SCREEN = null;
-const NOTICES_SCREEN = "Notices";
-const AMENITIES_SCREEN = "Amenities";
-const PROFILE_SCREEN = "Profile";
-const QUICK_RESERVE_AMENITY_SCREEN = null;
-const QUICK_SCHEDULE_VISIT_SCREEN = null;
-const QUICK_SCHEDULE_SERVICE_SCREEN = null;
-const QUICK_REPORT_ABSENCE_SCREEN = null;
+const PAYMENTS_TAB = "PaymentsTab";
+const NOTICES_TAB = "NoticesTab";
+const AMENITIES_TAB = "AmenitiesTab";
+const SERVICES_SCREEN = "Services";
 
 export default function HomeScreen() {
     const navigation = useNavigation();
@@ -67,7 +61,7 @@ export default function HomeScreen() {
                             </View>
                             <TouchableOpacity
                                 style={styles.payButton}
-                                onPress={() => navOrAlert(PAYMENTS_SCREEN, "Payments")}
+                                onPress={() => navOrAlert(PAYMENTS_TAB, "Payments")}
                             >
                                 <Text style={styles.payButtonText}>Pagar</Text>
                             </TouchableOpacity>
@@ -121,7 +115,7 @@ export default function HomeScreen() {
 
                         <TouchableOpacity
                             style={styles.noticeCard}
-                            onPress={() => navOrAlert(NOTICES_SCREEN, "Notices")}
+                            onPress={() => navOrAlert(NOTICES_TAB, "Notices")}
                         >
                             <Text style={styles.noticeTitle}>Mantenimiento de
                                                              elevadores</Text>
@@ -139,9 +133,7 @@ export default function HomeScreen() {
                     <View style={styles.quickGrid}>
                         <TouchableOpacity
                             style={[styles.quickItem, styles.quickPurple]}
-                            onPress={() =>
-                                navOrAlert(QUICK_RESERVE_AMENITY_SCREEN, "Reservar amenidad")
-                            }
+                            onPress={() => navOrAlert(AMENITIES_TAB, "Reservar amenidad")}
                         >
                             <View style={styles.quickIcon}>
                                 <Ionicons name="calendar" size={18} color="#4c1d95" />
@@ -164,9 +156,7 @@ export default function HomeScreen() {
 
                         <TouchableOpacity
                             style={[styles.quickItem, styles.quickPurple]}
-                            onPress={() =>
-                                navOrAlert(QUICK_SCHEDULE_SERVICE_SCREEN, "Agendar servicio")
-                            }
+                            onPress={() => navOrAlert(SERVICES_SCREEN, "Servicios")}
                         >
                             <View style={styles.quickIcon}>
                                 <Ionicons name="construct" size={18} color="#4c1d95" />

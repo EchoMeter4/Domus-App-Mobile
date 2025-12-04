@@ -8,6 +8,8 @@ import PaymentsScreen from '../screens/PaymentsScreen';
 import NoticesScreen from '../screens/NoticesScreen';
 import AmenitiesScreen from '../screens/AmenitiesScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import ServicesScreen from '../screens/ServiciosScreen';
+import DetalleAvisoScreen from '../screens/DetalleAvisoScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -16,6 +18,7 @@ function DashboardStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="DashboardMain" component={DashboardScreen} />
+      <Stack.Screen name="Services" component={ServicesScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
     </Stack.Navigator>
   );
@@ -34,6 +37,7 @@ function NoticesStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="NoticesMain" component={NoticesScreen} />
+      <Stack.Screen name="DetalleAviso" component={DetalleAvisoScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
     </Stack.Navigator>
   );

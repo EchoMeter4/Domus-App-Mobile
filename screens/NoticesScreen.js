@@ -12,7 +12,7 @@ import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
 import { Ionicons } from "@expo/vector-icons";
 
-const NOTICE_DETAIL_SCREEN = null;
+const NOTICE_DETAIL_SCREEN = "DetalleAviso";
 
 export default function NoticesScreen() {
     const navigation = useNavigation();
@@ -31,7 +31,7 @@ export default function NoticesScreen() {
     };
 
     const handleNoticePress = title => {
-        navOrAlert(NOTICE_DETAIL_SCREEN, `Detalle de aviso: ${title}`);
+        navigation.navigate(NOTICE_DETAIL_SCREEN, { title });
     };
 
     const renderCategoryChip = label => (
