@@ -10,6 +10,7 @@ import {
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
+import { Ionicons } from "@expo/vector-icons";
 
 const PAYMENT_SUCCESS_SCREEN = null;
 const PAYMENT_HISTORY_DETAIL_SCREEN = null;
@@ -80,7 +81,9 @@ export default function PaymentsScreen() {
                                 <Text style={styles.dateLabel}>Fecha Límite</Text>
                                 <Text style={styles.dateValue}>15 Enero, 2025</Text>
                             </View>
-                            <View style={styles.calendarIcon}/>
+                            <View style={styles.calendarIcon}>
+                                <Ionicons name="calendar" size={20} color="#ffffff" />
+                            </View>
                         </View>
                     </View>
 
@@ -164,7 +167,12 @@ export default function PaymentsScreen() {
                     </TouchableOpacity>
 
                     <View style={styles.securityRow}>
-                        <View style={styles.securityIcon}/>
+                        <Ionicons
+                            name="shield-checkmark"
+                            size={16}
+                            color="#10b981"
+                            style={styles.securityIcon}
+                        />
                         <Text style={styles.securityText}>
                             Pago seguro y encriptado
                         </Text>
@@ -177,7 +185,9 @@ export default function PaymentsScreen() {
                         onPress={() => handleHistoryPress("Diciembre 2024")}
                     >
                         <View style={styles.historyLeft}>
-                            <View style={styles.historyStatusIcon}/>
+                            <View style={styles.historyStatusIcon}>
+                                <Ionicons name="checkmark-circle" size={16} color="#16a34a" />
+                            </View>
                             <View style={styles.historyTextWrapper}>
                                 <Text style={styles.historyMonth}>Diciembre 2024</Text>
                                 <Text style={styles.historySubtitle}>
@@ -193,7 +203,9 @@ export default function PaymentsScreen() {
                         onPress={() => handleHistoryPress("Noviembre 2024")}
                     >
                         <View style={styles.historyLeft}>
-                            <View style={styles.historyStatusIcon}/>
+                            <View style={styles.historyStatusIcon}>
+                                <Ionicons name="checkmark-circle" size={16} color="#16a34a" />
+                            </View>
                             <View style={styles.historyTextWrapper}>
                                 <Text style={styles.historyMonth}>Noviembre 2024</Text>
                                 <Text style={styles.historySubtitle}>
@@ -294,6 +306,8 @@ const styles = StyleSheet.create({
         height: 40,
         borderRadius: 14,
         backgroundColor: "rgba(255,255,255,0.25)",
+        justifyContent: "center",
+        alignItems: "center",
     },
     sectionCard: {
         backgroundColor: "#ffffff",
@@ -411,10 +425,6 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     securityIcon: {
-        width: 16,
-        height: 16,
-        borderRadius: 8,
-        backgroundColor: "#d1d5db",
         marginRight: 6,
     },
     securityText: {
@@ -448,6 +458,8 @@ const styles = StyleSheet.create({
         borderRadius: 14,
         backgroundColor: "#dcfce7",
         marginRight: 10,
+        justifyContent: "center",
+        alignItems: "center",
     },
     historyTextWrapper: {
         flex: 1,

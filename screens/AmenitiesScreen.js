@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 const AMENITY_RESERVATION_SCREEN = null;
 
@@ -41,14 +42,22 @@ export default function AmenitiesScreen() {
           ]}
           onPress={() => setCategory(label)}
       >
-        <Text
-            style={[
-              styles.chipText,
-              category === label && styles.chipTextActive,
-            ]}
-        >
-          {label}
-        </Text>
+        <View style={styles.chipContent}>
+          {label === 'Disponible' && (
+            <Ionicons name="checkmark-circle" size={14} color="#22c55e" style={{ marginRight: 6 }} />
+          )}
+          {label === 'Ocupado' && (
+            <Ionicons name="close-circle" size={14} color="#ef4444" style={{ marginRight: 6 }} />
+          )}
+          <Text
+              style={[
+                styles.chipText,
+                category === label && styles.chipTextActive,
+              ]}
+          >
+            {label}
+          </Text>
+        </View>
       </TouchableOpacity>
   );
 
@@ -61,6 +70,7 @@ export default function AmenitiesScreen() {
             style={styles.reserveButton}
             onPress={() => handleReserve(name)}
         >
+          <Ionicons name="calendar" size={16} color="#ffffff" style={{ marginRight: 6 }} />
           <Text style={styles.reserveButtonText}>Reservar</Text>
         </TouchableOpacity>
       </View>
@@ -176,6 +186,10 @@ const styles = StyleSheet.create({
   chipActive: {
     backgroundColor: "#2563eb",
   },
+  chipContent: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
   chipText: {
     fontSize: 13,
     color: "#374151",
@@ -230,6 +244,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
   },
 
   reserveButtonText: {

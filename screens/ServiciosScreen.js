@@ -11,6 +11,7 @@ import {
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
+import {Ionicons} from "@expo/vector-icons";
 
 const SERVICE_DETAIL_SCREEN = null;
 
@@ -63,7 +64,9 @@ export default function ServicesScreen() {
             activeOpacity={0.9}
         >
             <View style={styles.serviceLeft}>
-                <View style={styles.avatar}/>
+                <View style={styles.avatar}>
+                    <Ionicons name="person" size={22} color="#4b5563" />
+                </View>
             </View>
             <View style={styles.serviceCenter}>
                 <Text style={styles.serviceName}>{name}</Text>
@@ -77,7 +80,12 @@ export default function ServicesScreen() {
                 </View>
 
                 <View style={styles.availabilityRow}>
-                    <View style={styles.availabilityIcon}/>
+                    <Ionicons
+                        name="time"
+                        size={14}
+                        color="#6b7280"
+                        style={styles.availabilityIcon}
+                    />
                     <Text style={styles.availabilityText}>{availability}</Text>
                 </View>
             </View>
@@ -225,6 +233,8 @@ const styles = StyleSheet.create({
         height: 46,
         borderRadius: 23,
         backgroundColor: "#e5e7eb",
+        justifyContent: "center",
+        alignItems: "center",
     },
     serviceCenter: {
         flex: 1,
@@ -259,10 +269,6 @@ const styles = StyleSheet.create({
         marginTop: 6,
     },
     availabilityIcon: {
-        width: 12,
-        height: 12,
-        borderRadius: 6,
-        backgroundColor: "#d1d5db",
         marginRight: 6,
     },
     availabilityText: {

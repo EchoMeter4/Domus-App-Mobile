@@ -10,6 +10,7 @@ import {
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
+import { Ionicons } from "@expo/vector-icons";
 
 const NOTICE_DETAIL_SCREEN = null;
 
@@ -74,7 +75,9 @@ export default function NoticesScreen() {
                         onPress={() => handleNoticePress("Mantenimiento de Elevadores")}
                     >
                         <View style={styles.noticeHeaderRow}>
-                            <View style={styles.noticeIconRed}/>
+                            <View style={styles.noticeIconRed}>
+                                <Ionicons name="alert-circle" size={18} color="#b91c1c" />
+                            </View>
                             <View style={styles.noticeHeaderText}>
                                 <Text style={styles.noticeTitle}>
                                     Mantenimiento de Elevadores
@@ -106,7 +109,9 @@ export default function NoticesScreen() {
                         }
                     >
                         <View style={styles.noticeHeaderRow}>
-                            <View style={styles.noticeIconBlue}/>
+                            <View style={styles.noticeIconBlue}>
+                                <Ionicons name="calendar" size={18} color="#1d4ed8" />
+                            </View>
                             <View style={styles.noticeHeaderText}>
                                 <Text style={styles.noticeTitle}>
                                     Asamblea General de Propietarios
@@ -138,7 +143,9 @@ export default function NoticesScreen() {
                         }
                     >
                         <View style={styles.noticeHeaderRow}>
-                            <View style={styles.noticeIconYellow}/>
+                            <View style={styles.noticeIconYellow}>
+                                <Ionicons name="shield" size={18} color="#92400e" />
+                            </View>
                             <View style={styles.noticeHeaderText}>
                                 <Text style={styles.noticeTitle}>
                                     Actualización de Seguridad
@@ -168,7 +175,7 @@ export default function NoticesScreen() {
                     style={styles.refreshFab}
                     onPress={handleRefresh}
                 >
-                    <View style={styles.refreshIcon}/>
+                    <Ionicons name="refresh" size={24} color="#ffffff" />
                 </TouchableOpacity>
             </View>
         </SafeAreaView>

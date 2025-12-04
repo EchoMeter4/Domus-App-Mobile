@@ -10,6 +10,7 @@ import {
 import {useNavigation} from "@react-navigation/native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import AppHeader from "../components/AppHeader";
+import { Ionicons } from "@expo/vector-icons";
 
 
 const PAYMENTS_SCREEN = "Payments";
@@ -55,7 +56,9 @@ export default function HomeScreen() {
                                 <Text style={styles.cardSubtitle}>Vence el 15 de
                                                                   enero</Text>
                             </View>
-                            <View style={styles.redIconCircle}/>
+                            <View style={styles.redIconCircle}>
+                                <Ionicons name="alert-circle" size={18} color="#b91c1c" />
+                            </View>
                         </View>
                         <View style={styles.paymentRow}>
                             <View>
@@ -80,7 +83,9 @@ export default function HomeScreen() {
                                     style={styles.cardSubtitle}
                                 >Confirmada</Text>
                             </View>
-                            <View style={styles.greenIconCircle}/>
+                            <View style={styles.greenIconCircle}>
+                                <Ionicons name="calendar" size={18} color="#15803d" />
+                            </View>
                         </View>
 
                         <TouchableOpacity
@@ -95,7 +100,9 @@ export default function HomeScreen() {
                                 <Text style={styles.innerSubtitle}>14:00 -
                                                                    18:00</Text>
                             </View>
-                            <View style={styles.innerIcon}/>
+                            <View style={styles.innerIcon}>
+                                <Ionicons name="time" size={20} color="#1d4ed8" />
+                            </View>
                         </TouchableOpacity>
                     </View>
 
@@ -107,7 +114,9 @@ export default function HomeScreen() {
                                 <Text style={styles.cardSubtitle}>Hace 2
                                                                   días</Text>
                             </View>
-                            <View style={styles.blueIconCircle}/>
+                            <View style={styles.blueIconCircle}>
+                                <Ionicons name="megaphone" size={18} color="#1d4ed8" />
+                            </View>
                         </View>
 
                         <TouchableOpacity
@@ -134,7 +143,9 @@ export default function HomeScreen() {
                                 navOrAlert(QUICK_RESERVE_AMENITY_SCREEN, "Reservar amenidad")
                             }
                         >
-                            <View style={styles.quickIcon}/>
+                            <View style={styles.quickIcon}>
+                                <Ionicons name="calendar" size={18} color="#4c1d95" />
+                            </View>
                             <Text style={styles.quickText}>Reservar
                                                            amenidad</Text>
                         </TouchableOpacity>
@@ -145,7 +156,9 @@ export default function HomeScreen() {
                                 navOrAlert(QUICK_SCHEDULE_VISIT_SCREEN, "Agendar visita")
                             }
                         >
-                            <View style={styles.quickIcon}/>
+                            <View style={styles.quickIcon}>
+                                <Ionicons name="people" size={18} color="#9a3412" />
+                            </View>
                             <Text style={styles.quickText}>Agendar Visita</Text>
                         </TouchableOpacity>
 
@@ -155,7 +168,9 @@ export default function HomeScreen() {
                                 navOrAlert(QUICK_SCHEDULE_SERVICE_SCREEN, "Agendar servicio")
                             }
                         >
-                            <View style={styles.quickIcon}/>
+                            <View style={styles.quickIcon}>
+                                <Ionicons name="construct" size={18} color="#4c1d95" />
+                            </View>
                             <Text style={styles.quickText}>Agendar
                                                            Servicio</Text>
                         </TouchableOpacity>
@@ -166,7 +181,9 @@ export default function HomeScreen() {
                                 navOrAlert(QUICK_REPORT_ABSENCE_SCREEN, "Reportar ausencia")
                             }
                         >
-                            <View style={styles.quickIcon}/>
+                            <View style={styles.quickIcon}>
+                                <Ionicons name="shield-checkmark" size={18} color="#9a3412" />
+                            </View>
                             <Text style={styles.quickText}>Reportar
                                                            Ausencia</Text>
                         </TouchableOpacity>
@@ -206,18 +223,24 @@ const styles = StyleSheet.create({
         height: 32,
         borderRadius: 16,
         backgroundColor: "#fee2e2",
+        justifyContent: "center",
+        alignItems: "center",
     },
     greenIconCircle: {
         width: 32,
         height: 32,
         borderRadius: 16,
         backgroundColor: "#dcfce7",
+        justifyContent: "center",
+        alignItems: "center",
     },
     blueIconCircle: {
         width: 32,
         height: 32,
         borderRadius: 16,
         backgroundColor: "#dbeafe",
+        justifyContent: "center",
+        alignItems: "center",
     },
     paymentRow: {
         flexDirection: "row",
@@ -250,6 +273,8 @@ const styles = StyleSheet.create({
         height: 40,
         borderRadius: 12,
         backgroundColor: "#dbeafe",
+        justifyContent: "center",
+        alignItems: "center",
     },
     noticeCard: {
         backgroundColor: "#f9fafb",
@@ -298,6 +323,8 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         backgroundColor: "rgba(0,0,0,0.08)",
         marginBottom: 10,
+        justifyContent: "center",
+        alignItems: "center",
     },
     quickText: {fontSize: 14, fontWeight: "500", color: "#111827"},
 });
