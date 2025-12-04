@@ -182,8 +182,8 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-    safeArea: {flex: 1, backgroundColor: "#f5f7fb"},
-    container: {flex: 1, paddingHorizontal: 0, paddingTop: 0},
+    safeArea: {flex: 1, backgroundColor: "#ffffff"},
+    container: {flex: 1, paddingHorizontal: 0, paddingTop: 0, backgroundColor: "#f5f7fb"},
     headerRow: {
         flexDirection: "row",
         alignItems: "center",

@@ -2,8 +2,8 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
-import DashboardScreen from '../screens/DashboardScreen';
+import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";import DashboardScreen from '../screens/DashboardScreen';
 import PaymentsScreen from '../screens/PaymentsScreen';
 import NoticesScreen from '../screens/NoticesScreen';
 import AmenitiesScreen from '../screens/AmenitiesScreen';
@@ -49,13 +49,23 @@ function AmenitiesStack() {
 }
 
 export default function AppTabs() {
+  const insets = useSafeAreaInsets();
+
   const getTabBarStyle = (route) => {
     const routeName = getFocusedRouteNameFromRoute(route) ?? '';
     // Hide tab bar when Profile is the active screen in any stack
     if (routeName === 'Profile') {
       return { display: 'none' };
     }
-    return { position: 'absolute' };
+    return {
+      position: 'absolute',
+      height: 60 + insets.bottom,
+      paddingBottom: Math.max(insets.bottom, 6),
+      paddingTop: 6,
+      borderTopWidth: 1,
+      borderTopColor: '#e5e7eb',
+      backgroundColor: '#ffffff',
+    };
   };
 
   return (
@@ -63,6 +73,15 @@ export default function AppTabs() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: getTabBarStyle(route),
+        tabBarLabelStyle: {
+          fontSize: 11,
+          marginBottom: 2,
+        },
+        tabBarIconStyle: {
+          marginTop: 2,
+        },
+        tabBarActiveTintColor: '#2563eb',
+        tabBarInactiveTintColor: '#9ca3af',
         tabBarIcon: ({ color, size, focused }) => {
           let iconName;
 
@@ -85,8 +104,6 @@ export default function AppTabs() {
 
           return <Ionicons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: '#2563eb',
-        tabBarInactiveTintColor: '#9ca3af',
       })}
     >
       <Tab.Screen
