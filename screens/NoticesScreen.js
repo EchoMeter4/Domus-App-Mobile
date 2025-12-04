@@ -64,11 +64,15 @@ export default function NoticesScreen() {
                     contentContainerStyle={styles.scrollContent}
                     showsVerticalScrollIndicator={false}
                 >
-                    <View style={styles.chipsRow}>
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.chipsRow}
+                    >
                         {["Todos", "Mantenimiento", "Eventos", "Seguridad"].map(
                             renderCategoryChip,
                         )}
-                    </View>
+                    </ScrollView>
 
                     <TouchableOpacity
                         style={styles.noticeCard}
@@ -170,13 +174,6 @@ export default function NoticesScreen() {
                         </View>
                     </TouchableOpacity>
                 </ScrollView>
-
-                <TouchableOpacity
-                    style={styles.refreshFab}
-                    onPress={handleRefresh}
-                >
-                    <Ionicons name="refresh" size={24} color="#ffffff" />
-                </TouchableOpacity>
             </View>
         </SafeAreaView>
     );
@@ -189,6 +186,7 @@ const styles = StyleSheet.create({
     scrollContent: {paddingBottom: 32},
     chipsRow: {
         flexDirection: "row",
+        paddingRight: 8,
         marginBottom: 16,
     },
     chip: {
@@ -226,6 +224,8 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         backgroundColor: "#fee2e2",
         marginRight: 10,
+        justifyContent: "center",
+        alignItems: "center",
     },
     noticeIconBlue: {
         width: 40,
@@ -233,6 +233,8 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         backgroundColor: "#dbeafe",
         marginRight: 10,
+        justifyContent: "center",
+        alignItems: "center",
     },
     noticeIconYellow: {
         width: 40,
@@ -240,6 +242,8 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         backgroundColor: "#fef3c7",
         marginRight: 10,
+        justifyContent: "center",
+        alignItems: "center",
     },
     noticeHeaderText: {
         flex: 1,
@@ -289,25 +293,5 @@ const styles = StyleSheet.create({
         fontSize: 13,
         color: "#2563eb",
         fontWeight: "500",
-    },
-    refreshFab: {
-        position: "absolute",
-        bottom: 24,
-        right: 24,
-        width: 56,
-        height: 56,
-        borderRadius: 28,
-        backgroundColor: "#2563eb",
-        justifyContent: "center",
-        alignItems: "center",
-        shadowColor: "#000",
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
-    },
-    refreshIcon: {
-        width: 22,
-        height: 22,
-        borderRadius: 11,
-        backgroundColor: "#ffffff",
     },
 });
