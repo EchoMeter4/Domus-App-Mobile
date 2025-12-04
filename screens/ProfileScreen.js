@@ -43,7 +43,6 @@ export default function ProfileScreen() {
     };
 
     return (
-        <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
                 <View style={styles.headerRow}>
                     <TouchableOpacity
@@ -177,7 +176,6 @@ export default function ProfileScreen() {
                     </TouchableOpacity>
                 </ScrollView>
             </View>
-        </SafeAreaView>
     );
 }
 
@@ -187,7 +185,7 @@ const styles = StyleSheet.create({
     headerRow: {
         flexDirection: "row",
         alignItems: "center",
-        paddingTop: 16,
+        paddingTop: 70,
         paddingBottom: 12,
         paddingHorizontal: 16,
         backgroundColor: "#ffffff",
