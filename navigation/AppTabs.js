@@ -11,6 +11,7 @@ import ProfileScreen from '../screens/ProfileScreen';
 import ServicesScreen from '../screens/ServiciosScreen';
 import DetalleAvisoScreen from '../screens/DetalleAvisoScreen';
 import AusenciaScreen from '../screens/AusenciaScreen';
+import VisitaScreen from '../screens/RegistroVisitaScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -22,6 +23,7 @@ function DashboardStack() {
       <Stack.Screen name="Services" component={ServicesScreen} />
       <Stack.Screen name="AbsenceReport" component={AusenciaScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="ProgramVisit" component={VisitaScreen} />
     </Stack.Navigator>
   );
 }

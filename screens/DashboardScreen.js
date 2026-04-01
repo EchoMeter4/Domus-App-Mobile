@@ -18,6 +18,7 @@ const AMENITIES_TAB = "AmenitiesTab";
 const SERVICES_SCREEN = "Services";
 const RESERVATIONS_SCREEN = null;
 const QUICK_REPORT_ABSENCE_SCREEN = "AbsenceReport";
+const QUICK_SCHEDULE_VISIT_SCREEN = "ProgramVisit";
 
 export default function HomeScreen() {
     const navigation = useNavigation();
